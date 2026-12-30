@@ -1,0 +1,69 @@
+"""Comprueba la salida de vista previa y publicación de Pelican."""
+
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APP = ROOT / "pelican_app"
+
+
+class BuildTests(unittest.TestCase):
+    def build(self, output, settings):
+        return subprocess.run(
+            [sys.executable, "-m", "pelican", "../content", "-s", settings,
+             "-o", str(output), "--delete-output-directory"],
+            cwd=APP, capture_output=True, text=True, check=True,
+        )
+
+    def test_production_is_clean_and_excludes_unpublished_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            output.mkdir()
+            (output / "old.html").write_text("antiguo", encoding="utf-8")
+            self.build(output, "publishconf.py")
+            self.assertFalse((output / "old.html").exists())
+            self.assertFalse((output / "drafts").exists())
+            self.assertFalse((output / "static/vim-color-schemes").exists())
+            self.assertTrue((output / "post/rust-princess/index.html").exists())
+            self.assertTrue((output / "static/comics/rust-princess.png").exists())
+            index = (output / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("Temas de color incluidos en Vim", index)
+            self.assertIn("18 de agosto de 2026", index)
+            self.assertIn('theme/shared/base.css', index)
+            self.assertIn('theme/paper-ink/theme.css', index)
+            self.assertIn('theme/pixel-field/theme.css', index)
+            for resource in (
+                "shared/theme.js",
+                "shared/base.css",
+                "paper-ink/layout.css",
+                "paper-ink/theme.css",
+                "pixel-field/layout.css",
+                "pixel-field/theme.css",
+                "pixel-field/animations.css",
+                "pixel-field/assets/landscape.webp",
+                "pixel-field/assets/workshop.webp",
+            ):
+                self.assertTrue((output / "theme" / resource).is_file(), resource)
+            article = (output / "post/rust-princess/index.html").read_text(encoding="utf-8")
+            self.assertIn('href="../../tag/comic.html"', article)
+            tag_page = (output / "tag/comic.html").read_text(encoding="utf-8")
+            self.assertIn("Entradas: comic", tag_page)
+            tags_page = (output / "tags.html").read_text(encoding="utf-8")
+            self.assertIn("<h1>Etiquetas</h1>", tags_page)
+            self.assertIn('id="contenido"', tags_page)
+            self.assertTrue((output / "acerca-de/index.html").exists())
+
+    def test_preview_contains_draft_and_its_images(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            self.build(output, "pelicanconf.py")
+            self.assertTrue((output / "drafts/temas-de-color-de-vim.html").exists())
+            self.assertTrue((output / "static/vim-color-schemes/01-delek.png").exists())
+            self.assertFalse((output / "drafts/proyecto-lambda.html").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

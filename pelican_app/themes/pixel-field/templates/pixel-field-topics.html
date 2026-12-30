@@ -1,0 +1,10 @@
+<aside class="pixel-field-topics" aria-labelledby="pixel-field-topics-title">
+      <div class="pixel-field-inventory pixel-frame">
+        <h2 id="pixel-field-topics-title">Explora por tema</h2>
+        <ul>
+          {% for topic, entries in tags|sort %}
+          <li><a href="{{ SITEURL }}/{{ topic.url }}"><span class="pixel-field-gem" aria-hidden="true"></span>{{ topic }} <span class="pixel-field-count">{{ entries|count }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>

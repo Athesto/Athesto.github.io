@@ -1,64 +1,45 @@
-name: Deploy to GitHub Pages
+name: Build and deploy Pelican
 
 on:
   push:
-    branches:
-      - main
-    # Review gh actions docs if you want to further define triggers, paths, etc
-    # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#on
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    name: Build Docusaurus
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          fetch-depth: 0
-
-      - name: Move lockfile to root
-        run: cp webapp/pnpm-lock.yaml .
-
-      - name: Use pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 8.9.0
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: pnpm
-
+          python-version: '3.14'
+      - uses: astral-sh/setup-uv@v6
       - name: Install dependencies
-        working-directory: webapp
-        run: pnpm install --frozen-lockfile
-
-      - name: Build website
-        working-directory: webapp
-        run: pnpm build
-
-      - name: Upload Build Artifact
+        working-directory: pelican_app
+        run: uv sync --locked
+      - name: Test
+        run: ./run.sh test
+      - name: Build
+        run: ./run.sh build
+      - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: webapp/build
+          path: output
 
   deploy:
-    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
     needs: build
-
-    # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
+    runs-on: ubuntu-latest
     permissions:
-      pages: write # to deploy to Pages
-      id-token: write # to verify the deployment originates from an appropriate source
-
-    # Deploy to the github-pages environment
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

@@ -1,5 +1,7 @@
 # GRIP
- > Grip (Github Readme Instant Preview) es una aplicación escrita en python que utiliza el [API de Github](https://developer.github.com/v3/markdown/) para visualizar a tiempo real el documento Markdown antes de realizar algun commit.
+ > Grip (Github Readme Instant Preview) es una aplicación escrita en python que utiliza el
+   [API de Github](https://developer.github.com/v3/markdown/) para visualizar a tiempo
+   real el documento Markdown antes de realizar algun commit.
 
 ## Instalación
 

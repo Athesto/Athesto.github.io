@@ -3,3 +3,12 @@ _site
 .jekyll-metadata
 .DS_Store
 *.swp
+
+# Archivos generados y entornos locales
+/output/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Referencias visuales de trabajo
+/pelican_app/themes/references/

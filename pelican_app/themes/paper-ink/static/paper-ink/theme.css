@@ -1,0 +1,67 @@
+/* Paper Ink and its color variants. */
+[data-theme-family="paper-ink"] {
+  color-scheme: light;
+  --background: #fbf9f4;
+  --card: #f1eee5;
+  --text: #202b29;
+  --muted-text: #536460;
+  --border: #d2d4ca;
+  --link: #235560;
+  --code: #edeae1;
+  --brand: #9fc5c2;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme-family="paper-ink"]:not([data-theme]) {
+    color-scheme: dark;
+    --background: #00111b;
+    --card: #072c32;
+    --text: #e8efed;
+    --muted-text: #b9ccca;
+    --border: #466867;
+    --link: #9fc5c2;
+    --code: #0c393f;
+  }
+}
+[data-theme="petrol"] {
+  color-scheme: dark;
+  --background: #072c32;
+  --card: #235560;
+  --text: #e8efed;
+  --muted-text: #d3e1df;
+  --border: #6d9694;
+  --link: #bde2de;
+  --code: #0c393f;
+}
+[data-theme="default"] {
+  color-scheme: dark;
+  --background: #000000;
+  --card: #171717;
+  --text: #ededed;
+  --muted-text: #bdbdbd;
+  --border: #555555;
+  --link: #80f5ff;
+  --code: #101010;
+  --brand: #ff80ff;
+}
+[data-theme="iceberg"] {
+  color-scheme: dark;
+  --background: #161821;
+  --card: #252938;
+  --text: #e0e2ea;
+  --muted-text: #b5b9cc;
+  --border: #566078;
+  --link: #a9c4eb;
+  --code: #1e2132;
+  --brand: #a9c4eb;
+}
+[data-theme="desert"] {
+  color-scheme: dark;
+  --background: #262626;
+  --card: #333333;
+  --text: #f5f5f5;
+  --muted-text: #d2ccbd;
+  --border: #696459;
+  --link: #dedc83;
+  --code: #292929;
+  --brand: #ffabab;
+}

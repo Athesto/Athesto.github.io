@@ -7,14 +7,19 @@ Para la versión en inglés [en]
 Esta es mi experiencia y no me hago responsable de ningún mal funcionamiento en el pc
 
 # Prefacio
-No hago esto como un tutorial donde escribo los pasos para instalar el hipposcraper. Eso ya está en el README del repositorio. En cambio sería mi bitácora donde quiero mostrar lo que he aprendido durante este proceso.
+No hago esto como un tutorial donde escribo los pasos para instalar el hipposcraper. Eso
+ya está en el README del repositorio. En cambio sería mi bitácora donde quiero mostrar lo
+que he aprendido durante este proceso.
 
 # Introducción
 Hipposcrapper son dos scripts creados por @kai-dg y ubicados en este [repo][repo-hippo]
 
 Voy a usar la última versión registrada que es la `1.1.1`
 
-Eso significa que voy a explicar paso a paso lo que hice durante el proceso y dónde encontré errores en los archivos. Cómo hice para identificarlos. Estaré citando herramientas o foros donde explican algunos conceptos que me ayudaron para eso. Esta es mi forma de aprender y aquí de las comparto.
+Eso significa que voy a explicar paso a paso lo que hice durante el proceso y dónde
+encontré errores en los archivos. Cómo hice para identificarlos. Estaré citando
+herramientas o foros donde explican algunos conceptos que me ayudaron para eso. Esta es mi
+forma de aprender y aquí de las comparto.
 
 
 # Prerrequisitos
@@ -53,7 +58,9 @@ vagrant up
 vagrant ssh
 lsb_release -a
 ```
-Y con esto ya estamos en una versión limpia y funcional de ubuntu14. Libre de todas nuestras instalaciones raras. Les recomiendo esta página donde estan los boxs para que jueguen [box_vagrant]
+Y con esto ya estamos en una versión limpia y funcional de ubuntu14. Libre de todas
+nuestras instalaciones raras. Les recomiendo esta página donde estan los boxs para que
+jueguen [box_vagrant]
 
 ## Dependencias
 Ya estamos en nuestro vagrant
@@ -77,9 +84,12 @@ Ahora para rectificar si está instalado hago un listado de los modulos
 pip list | mecha
 pip list | beaut
 ```
-Se podría rellenar con `mechanize` y `beautifulsoup4` pero grep no necesita el string completo, sino que selecciona las lineas que contengan esos caracteres
+Se podría rellenar con `mechanize` y `beautifulsoup4` pero grep no necesita el string
+completo, sino que selecciona las lineas que contengan esos caracteres
 
-me gusta tener los repositorios en la carpeta home y dentro de github.com y organizados por el creador. Así `~/github.com/[USUARIO]`. Esto es provechoso ya cada repositorio tiene un orden dentro del pc
+me gusta tener los repositorios en la carpeta home y dentro de github.com y organizados
+por el creador. Así `~/github.com/[USUARIO]`. Esto es provechoso ya cada repositorio tiene
+un orden dentro del pc
 
 Creamos la carpeta
 ```bash
@@ -118,7 +128,8 @@ Ejecutar bash +x que es el debug de bash [2.3 Debugging Bash scripts][bash-debug
 
 Editan el alias
 
-Este error es porque el alias que está asociado al script viene con el comando python antes por lo que la sintaxis
+Este error es porque el alias que está asociado al script viene con el comando python
+antes por lo que la sintaxis
 
 Entonces lo ejecutamos con ssh
 
@@ -127,14 +138,16 @@ No se puede encontrar el pip
 
 el tutorial dice instala estos paquetes y después dice pero con esta flag. 
 
-Hay que recordar que las observaciones se tienen que dar antes de mostrar la ejecución [meme de acción y después ... Pero]
+Hay que recordar que las observaciones se tienen que dar antes de mostrar la ejecución
+[meme de acción y después ... Pero]
 
 La clave la muestra como texto plano
 
 Si encuentran otra solución me gustaría leerlo en los comentarios
 
 # Salir Correctamente
-Ya hemos llegado a este paso, entonces podemos ir a la parte divertida que es a "Analizar el Repositorio" o dar por terminado el blog y sería cerrando el terminal y el vagrant
+Ya hemos llegado a este paso, entonces podemos ir a la parte divertida que es a "Analizar
+el Repositorio" o dar por terminado el blog y sería cerrando el terminal y el vagrant
 ```bash
 ctrl - d
 vagrant halt
@@ -202,7 +215,8 @@ Para ver si en algún momento creo algo
 Que les pueda servir
 
 <!-- Bibliografía -->
-[sta-pip]:https://stackoverflow.com/questions/25749621/whats-the-difference-between-pip-install-and-python-m-pip-install
+[sta-pip]:
+    https://stackoverflow.com/questions/25749621
 
 [bash-debug]:https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_02_03.html
 

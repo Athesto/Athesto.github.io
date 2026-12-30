@@ -1,0 +1,24 @@
+/* A stepped reveal recalls a 16-bit dialogue box. */
+@keyframes pixel-field-title-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes pixel-field-entry-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="pixel-field"] .intro h1,
+  [data-theme="pixel-field"] .article-header h1 {
+    animation: pixel-field-title-reveal 430ms steps(14, end) both;
+  }
+  [data-theme="pixel-field"] .post-row {
+    animation: pixel-field-entry-reveal 260ms steps(6, end) both;
+  }
+  [data-theme="pixel-field"] .post-row:nth-of-type(2) { animation-delay: 70ms; }
+  [data-theme="pixel-field"] .post-row:nth-of-type(3) { animation-delay: 140ms; }
+  [data-theme="pixel-field"] .post-row:focus-within { animation: none; }
+  html[data-theme="pixel-field"]::view-transition-new(root) {
+    animation: pixel-field-title-reveal 240ms steps(10, end) both;
+  }
+}

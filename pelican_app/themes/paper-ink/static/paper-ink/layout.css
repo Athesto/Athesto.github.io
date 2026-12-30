@@ -1,0 +1,40 @@
+/* Editorial introduction and chronological list. */
+[data-theme-family="paper-ink"] .intro {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  max-width: 54rem;
+}
+[data-theme-family="paper-ink"] .intro h1 {
+  font-size: clamp(2.65rem, 5.4vw, 4.75rem);
+  font-weight: 400;
+  text-wrap: balance;
+}
+[data-theme-family="paper-ink"] .intro p {
+  color: var(--muted-text);
+  max-width: 56ch;
+}
+[data-theme-family="paper-ink"] .posts { padding-bottom: 6rem; }
+[data-theme-family="paper-ink"] .section-heading {
+  border-bottom: 1px solid var(--text);
+  padding-bottom: .75rem;
+}
+[data-theme-family="paper-ink"] .section-heading h2 {
+  font: 650 .9rem/1.5 system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+[data-theme-family="paper-ink"] .post-row {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+[data-theme-family="paper-ink"] .post-row time { padding-top: .35rem; }
+[data-theme-family="paper-ink"] .post-details h3 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 400;
+}
+[data-theme-family="paper-ink"] .post-details p { margin: .65rem 0; }
+@media (max-width: 800px) {
+  [data-theme-family="paper-ink"] .post-row { grid-template-columns: 1fr; gap: .35rem; }
+  [data-theme-family="paper-ink"] .post-row time { padding-top: 0; }
+}

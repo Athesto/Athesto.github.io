@@ -1,0 +1,68 @@
+/* Palette and interface materials for the 16-bit variant. */
+[data-theme="pixel-field"] {
+  color-scheme: dark;
+  --background: #062a2d;
+  --card: #082326;
+  --text: #fff3d9;
+  --muted-text: #d0dcd2;
+  --border: #537f79;
+  --link: #f4cf77;
+  --brand: #e7bd66;
+  --code: #04191c;
+  --pixel-green: #80db87;
+  --pixel-gold: #f3cc72;
+  --pixel-shadow: #021316;
+}
+[data-theme="pixel-field"] body {
+  background-color: var(--background);
+  background-image: linear-gradient(var(--background), transparent 22%), url("assets/landscape.webp");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% max(73.34vw, 60rem), max(110%, 90rem) auto;
+}
+[data-theme="pixel-field"] .site-header {
+  background: #041e20;
+  border-bottom: 3px double var(--pixel-gold);
+}
+[data-theme="pixel-field"] .site-brand { font-weight: 700; }
+[data-theme="pixel-field"] .site-header nav a {
+  color: var(--text);
+  padding: .35rem .6rem;
+  border: 2px solid transparent;
+}
+[data-theme="pixel-field"] .site-header nav a:hover,
+[data-theme="pixel-field"] .site-header nav a:focus-visible {
+  border-color: var(--pixel-green);
+  background: var(--card);
+  text-decoration: none;
+}
+[data-theme="pixel-field"] .theme-picker {
+  background: var(--card);
+  border: 2px solid var(--pixel-gold);
+  border-radius: 0;
+}
+[data-theme="pixel-field"] .pixel-frame,
+[data-theme="pixel-field"] .post-row {
+  --frame: var(--pixel-green);
+  background: var(--card);
+  border: 3px solid var(--frame);
+  outline: 2px solid var(--pixel-shadow);
+  box-shadow: inset 0 0 0 2px var(--pixel-shadow), 0 0 0 5px #ffffff22;
+  border-radius: 0;
+}
+[data-theme="pixel-field"] .post-row:nth-of-type(2n) { --frame: var(--pixel-gold); }
+[data-theme="pixel-field"] .post-row:focus-within { outline: 3px solid var(--text); }
+[data-theme="pixel-field"] .post-tags a,
+[data-theme="pixel-field"] .article-tags a {
+  border: 1px solid var(--pixel-green);
+  border-radius: 0;
+  color: var(--text);
+  padding: .15rem .5rem;
+  text-decoration: none;
+}
+[data-theme="pixel-field"] .post-tags a:hover,
+[data-theme="pixel-field"] .article-tags a:hover { background: #204c40; }
+[data-theme="pixel-field"] .site-footer {
+  background: #041e20;
+  border-top: 3px double var(--pixel-gold);
+}

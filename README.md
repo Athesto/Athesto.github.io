@@ -1,76 +1,46 @@
-🌐 athesto.github.io
+# Entrypoint
 
-Este repositorio contiene la estructura del sitio web athesto.github.io, desarrollado con Docusaurus. La idea principal es separar claramente el motor del sitio (la webapp) del contenido escrito, permitiendo una gestión más ordenada y escalable.
+Blog personal de Gustavo Mejía sobre programación, herramientas y proyectos. Está
+construido con Pelican y se publica como un sitio estático.
 
-⸻
+## Requisitos
 
-📁 Estructura del Proyecto
+- Python 3.14 o posterior.
+- [uv](https://docs.astral.sh/uv/), para gestionar el entorno y las dependencias.
 
-🔹 webapp/         # Configuración y lógica de la webapp Docusaurus
-🔹 content/        # Contenido creado por el autor (docs, blogs, etc.)
-🔹 README.md       # Este archivo :)
+## Trabajar en el sitio
 
+```sh
+./run.sh serve  # Vista previa local con borradores en http://localhost:8000
+./run.sh test   # Pruebas del contenido y de la generación
+./run.sh build  # Genera una salida limpia para publicación en output/
+./run.sh clean  # Elimina la salida generada del repositorio
+```
 
+En la primera ejecución, `uv` prepara el entorno de `pelican_app` a partir de `uv.lock`.
+La compilación de publicación excluye borradores y entradas descartadas. La vista previa
+puede generar borradores accesibles localmente; no publiques su salida.
 
-⸻
+## Organización
 
-⚙️ webapp/
+- `content/articles/`: entradas publicadas, ordenadas por año y fecha.
+- `content/articles/drafts/`: entradas en preparación.
+- `content/articles/descartadas/`: ideas que no se van a continuar.
+- `content/pages/`: páginas permanentes, como «Acerca de».
+- `content/static/`: imágenes y recursos públicos.
+- `pelican_app/`: configuración de Pelican, dependencias y temas visuales.
+- `tests/`: pruebas automatizadas.
+- `output/`: resultado generado; no se edita ni se registra en Git.
 
-Aquí se encuentra la implementación de Docusaurus, incluyendo:
-	•	Configuración del sitio (docusaurus.config.js)
-	•	Temas personalizados
-	•	Plugins
-	•	Archivos estáticos (static/)
-	•	Scripts de construcción y despliegue
+Los nombres de las entradas comienzan con su fecha. En los borradores corresponde a la
+creación; al publicar se cambia por la fecha de publicación. Consulta `AGENTS.md` para
+las convenciones completas.
 
-Este es el “motor” de la página.
+Las capturas de Vim están excluidas de la publicación mientras su artículo sea
+borrador.
+Al publicar esa entrada, retira su exclusión de `pelican_app/publishconf.py`.
 
-⸻
+## Publicación
 
-📝 content/
-
-Contiene el contenido en sí, como:
-	•	Documentación técnica
-	•	Entradas de blog
-	•	Guías, tutoriales, artículos personales o de comunidad
-
-Ideal para mantener separado el texto del código.
-
-⸻
-
-🚀 Despliegue
-
-El sitio se despliega automáticamente en GitHub Pages mediante GitHub Actions.
-
-URL pública: https://athesto.github.io
-
-⸻
-
-🛠️ Requisitos para desarrollo local
-
-# Requiere Node.js (>= 16)
-cd webapp/
-pnpm install
-pnpm run start
-
-
-
-⸻
-
-🧐 Filosofía del proyecto
-
-Este proyecto busca ser un espacio para compartir ideas, documentación, reflexiones personales y aprendizaje continuo.
-Separar el sistema (webapp/) del contenido (content/) permite escalar fácilmente y mantener el enfoque en la escritura sin enredar el código.
-
-⸻
-
-🧑‍💻 Autor
-
-Gustavo Mejía
-athesto.github.io
-
-⸻
-
-📄 Licencia
-
-Este proyecto está bajo la licencia MIT.
+GitHub Actions ejecuta las pruebas y genera el sitio. Los cambios en `main` se despliegan
+en GitHub Pages; las solicitudes de cambios solo se comprueban y generan el artefacto.

@@ -3,12 +3,16 @@
 # Resumen de ejercicios para técinica vocal
 
 ## Introducción
-Este es el resumen que hize del stream de Andrés Gonzales [@andresgfranco][twitter-andres] sobre el manejo de la voz
+Este es el resumen que hize del stream de Andrés Gonzales [@andresgfranco][twitter-andres]
+sobre el manejo de la voz
 [LINK AL VIDEO](https://www.instagram.com/tv/CDCuPkpFvSw/?igshid=6rizf7jntfuy)
 
 ## Ejercicios de respiración
 
-Los ejercicios de respiración se manejan por tres tiempos: Respirando-Sosteniendo-Expulsando el aire. El número de repeticiones depende de como se sienta más comodo podría ser más o menos pero el objetivo es comenzar con un ejercicio suave e ir intencificando
+Los ejercicios de respiración se manejan por tres tiempos:
+Respirando-Sosteniendo-Expulsando el aire. El número de repeticiones depende de como se
+sienta más comodo podría ser más o menos pero el objetivo es comenzar con un ejercicio
+suave e ir intencificando
 
 ### Ejemplo
  - Inhalar por *3 segundos*
@@ -25,7 +29,8 @@ Los ejercicios de respiración se manejan por tres tiempos: Respirando-Sostenien
 
 ## Trabalenguas con la boca obstruida
 
-Se se recomienda obstruir la boca con algun elemento. El ejemplo usado fue con el corcho de una botella de vino.
+Se se recomienda obstruir la boca con algun elemento. El ejemplo usado fue con el corcho
+de una botella de vino.
 
 
 <img src="../assets/pics/cork-3397658_960_720.jpg" width=50px></img>
@@ -58,14 +63,18 @@ Tienes que acostumbrarte a lo que escuchar tu voz.
 Grabarte con la camara de celular mientras practicas y escúchate
 
 ## Contribuye
-Realmente esta entrada no es una idea cerrada, si tu que estas leyendo ves que algo se podría agregar o mejorar. Puedes incluirlo como comentarios en la sección de [issues][link-issues] del repositorio 
+Realmente esta entrada no es una idea cerrada, si tu que estas leyendo ves que algo se
+podría agregar o mejorar. Puedes incluirlo como comentarios en la sección de
+[issues][link-issues] del repositorio
 
 ## Licencia
 
 ## Sobre mi
-Soy un ferbiente seguidor de que la información debe ser libre y que cualquier persona pueda aprender y contribuir.
+Soy un ferbiente seguidor de que la información debe ser libre y que cualquier persona
+pueda aprender y contribuir.
 
-Puedes revisar mis otras entradas en mi [BLOG][blog-site]  y seguirme en [@im_tavo][twitter-tavo]
+Puedes revisar mis otras entradas en mi [BLOG][blog-site]  y seguirme en
+[@im_tavo][twitter-tavo]
 
 <!--Enlaces -->
 [lib-1]: http://www.escuelavinculo.cl/wp-content/uploads/2020/04/Trabalenguas-3.pdf

@@ -1,0 +1,3 @@
+{
+  "extends": "./pelican_app/pyproject.toml"
+}

@@ -1,10 +1,10 @@
 ---
 slug: el-which-que-necesita-powershell
-authors: [gustavo]
-tags: [powershell, psmodule, scripts]
+title: El `which` Que Necesita Powershell
+authors: gustavo
+tags: powershell, psmodule, scripts
 image: https://github.com/user-attachments/assets/f9642eeb-4adb-4502-bd5d-b0ac8722244c
 ---
-# El `which` Que Necesita Powershell
 
 <!--
    -### TODO
@@ -17,7 +17,10 @@ image: https://github.com/user-attachments/assets/f9642eeb-4adb-4502-bd5d-b0ac87
    -- [x] corregir sección de instalación
  -->
 
-![Banner-which](https://github.com/user-attachments/assets/f9642eeb-4adb-4502-bd5d-b0ac8722244c)
+![Banner-which][banner-which]
+
+[banner-which]:
+    https://github.com/user-attachments/assets/f9642eeb-4adb-4502-bd5d-b0ac8722244c
 
 ### 🧩 El Problema
 Una de las cosas más frustrantes cuando empecé a usar powershell es ¿Qué
@@ -34,6 +37,7 @@ una carpeta. Algo así como si estuviéramos hablando de un disco `C://`?.
 
 Otro problema que encontré fue cuando estaba revisando cómo ejecutar powershell
 como admin y cada foro lo ejecutaba como quisiera.
+
 ```powershell
   # Todos estos comandos hacen lo mismo
 
@@ -72,7 +76,7 @@ mandando. Si le mandas un `comando` debes usar
 
 ```
   Get-Alias -Definition <your-command>
-````
+```
 
 Pero si es un `Alias` debes usar
 

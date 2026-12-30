@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title|striptags }} · {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary|striptags|truncate(155, true)|e }}{% endblock %}
+{% block content %}
+<main id="contenido" class="article-shell">
+  <a class="back-link" href="{{ SITEURL }}/#posts">← Volver a las entradas</a>
+  <article class="post-content">
+    <header class="article-header">
+      <time datetime="{{ article.date.isoformat() }}">{{ article.date|fecha_espanol }}</time>
+      <h1>{{ article.title }}</h1>
+      {% if article.tags %}<div class="article-tags">{% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>{% endfor %}</div>{% endif %}
+    </header>
+    <div class="article-body">{{ article.content }}</div>
+  </article>
+</main>
+{% endblock %}
