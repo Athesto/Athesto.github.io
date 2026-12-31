@@ -70,7 +70,7 @@ class BuildTests(unittest.TestCase):
                 (output / "post/hello-world/index.html").read_text(encoding="utf-8"),
             )
             for page in default_images:
-                self.assertLess(page.index(wide), page.index(square))
+                self.assertLess(page.index(square), page.index(wide))
                 for meta in (
                     '<meta property="og:image:width" content="1200">',
                     '<meta property="og:image:height" content="630">',

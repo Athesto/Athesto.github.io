@@ -86,10 +86,10 @@ La tarjeta histórica se conserva como recurso gráfico. Las vistas previas acti
 se generan a partir de `preview.svg`, que centra la terminal dentro del cuadrado
 de 630 × 630 píxeles (de x=285 a x=915) para proteger el contenido al recortar.
 
-- `preview-wide.png` (1200 × 630): imagen principal de Open Graph y Twitter Cards.
-- `preview-square.png` (1200 × 1200): imagen alternativa de Open Graph.
+- `preview-square.png` (1200 × 1200): imagen principal de Open Graph.
   Se renderiza directamente desde la zona segura del SVG, por lo que su tipografía
   conserva la resolución y ninguna proporción se deforma.
+- `preview-wide.png` (1200 × 630): alternativa de Open Graph y principal de Twitter Cards.
 
 La selección de imagen depende de cada plataforma. WhatsApp puede elegir la
 panorámica y recortarla, incluso cuando se declara la variante cuadrada.
