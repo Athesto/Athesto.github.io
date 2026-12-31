@@ -1,5 +1,6 @@
 """Comprueba la salida de vista previa y publicación de Pelican."""
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -11,10 +12,10 @@ APP = ROOT / "pelican_app"
 
 
 class BuildTests(unittest.TestCase):
-    def build(self, output, settings):
+    def build(self, output, settings, *extra_args):
         return subprocess.run(
             [sys.executable, "-m", "pelican", "../content", "-s", settings,
-             "-o", str(output), "--delete-output-directory"],
+             "-o", str(output), "--delete-output-directory", *extra_args],
             cwd=APP, capture_output=True, text=True, check=True,
         )
 
@@ -37,6 +38,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn('theme/pixel-field/theme.css', index)
             for resource in (
                 "shared/theme.js",
+                "shared/wallpaper.js",
                 "shared/base.css",
                 "paper-ink/layout.css",
                 "paper-ink/theme.css",
@@ -49,12 +51,60 @@ class BuildTests(unittest.TestCase):
                 self.assertTrue((output / "theme" / resource).is_file(), resource)
             article = (output / "post/rust-princess/index.html").read_text(encoding="utf-8")
             self.assertIn('href="../../tag/comic.html"', article)
+            site = "https://athesto.github.io"
+            for meta in (
+                f'<link rel="canonical" href="{site}/post/rust-princess/">',
+                '<meta property="og:type" content="article">',
+                f'<meta property="og:url" content="{site}/post/rust-princess/">',
+                '<meta property="og:title" content="Como salvar a una princesa, versión Rust">',
+                f'<meta property="og:image" content="{site}/static/comics/rust-princess.png">',
+                '<meta property="article:tag" content="comic">',
+                '<meta name="twitter:card" content="summary_large_image">',
+            ):
+                self.assertIn(meta, article)
+            self.assertIn(f'<meta property="og:image" content="{site}/static/img/social-card.png">',
+                          index)
+            for filename in ("wallpaper-2.webp", "social-card.svg", "social-card.png"):
+                self.assertTrue((output / "static/img" / filename).is_file(), filename)
+            for filename in (
+                "normal/dawn.webp", "normal/day.webp", "normal/dusk.webp",
+                "normal/night.webp", "christmas/night.webp",
+            ):
+                asset = output / "static/img/wallpapers-simon-bolivar" / filename
+                self.assertTrue(asset.is_file(), filename)
+                self.assertLessEqual(asset.stat().st_size, 200 * 1024)
+            self.assertIn('<meta property="og:image:width" content="1200">', index)
+            self.assertIn('<meta property="og:image:height" content="630">', index)
+            self.assertIn(
+                f'<meta name="twitter:image" content="{site}/static/img/social-card.png">',
+                index,
+            )
+            self.assertIn(
+                f'<meta name="twitter:image" content="{site}/static/comics/rust-princess.png">',
+                article,
+            )
             tag_page = (output / "tag/comic.html").read_text(encoding="utf-8")
             self.assertIn("Entradas: comic", tag_page)
             tags_page = (output / "tags.html").read_text(encoding="utf-8")
             self.assertIn("<h1>Etiquetas</h1>", tags_page)
             self.assertIn('id="contenido"', tags_page)
             self.assertTrue((output / "acerca-de/index.html").exists())
+
+    def test_fuzzy_parallax_is_opt_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "site"
+            script = 'theme/shared/fuzzy-parallax.js'
+            for enabled in (False, True, False):
+                self.build(output, "publishconf.py", "--extra-settings",
+                           "FEATURE_FLAGS=" + json.dumps({"fuzzy_parallax": enabled}))
+                index = (output / "index.html").read_text(encoding="utf-8")
+                article = (output / "post/rust-princess/index.html").read_text(
+                    encoding="utf-8"
+                )
+                for page in (index, article):
+                    self.assertEqual(script in page, enabled)
+                    self.assertIn('class="wallpaper"', page)
+                    self.assertIn('class="wallpaper-layer"', page)
 
     def test_preview_contains_draft_and_its_images(self):
         with tempfile.TemporaryDirectory() as tmp:

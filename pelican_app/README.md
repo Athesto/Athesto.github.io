@@ -55,6 +55,94 @@ están documentadas en `AGENTS.md`, en la raíz.
 Las imágenes de los temas de Vim están excluidas de la salida de producción mientras su
 entrada sea borrador. Al publicarla, retira esa exclusión de `publishconf.py`.
 
+## Tarjeta para redes sociales
+
+Los recursos están en `content/static/img/`. Edita `social-card.svg` para modificar la
+tarjeta de 1200 × 630 píxeles. Sus capas `background`, `terminal` y `content` contienen
+el paisaje, los efectos de cristal y el contenido editable de la terminal. El bloque
+`<style>` del SVG centraliza colores, opacidades y tipografía; el tamaño y la posición
+de la ventana están en el rectángulo `window-shape`, dentro de `<defs>`. No usa `var()`
+para que también se vea bien fuera del navegador (rsvg, Inkscape, visores).
+
+El paisaje en `wallpaper-2.webp` fue generado con IA y está incrustado como WebP en el SVG
+para que pueda renderizarse de forma autónoma. Si cambias el paisaje, sustituye también
+el valor de `href` de la imagen `wallpaper` por los datos Base64 del nuevo WebP.
+
+Para regenerar `social-card.png` desde el SVG, ejecuta desde la raíz del repositorio
+(con Google Chrome instalado en macOS):
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+  --user-data-dir="$(mktemp -d)" --window-size=1200,630 \
+  --screenshot="$PWD/content/static/img/social-card.png" \
+  "file://$PWD/content/static/img/social-card.svg"
+```
+
+En Linux, usa el ejecutable `google-chrome` o `chromium`. Para mantener la misma
+tipografía, comprueba que Menlo o una fuente monoespaciada equivalente esté instalada.
+Pelican publica el PNG como imagen predeterminada de Open Graph y Twitter Cards.
+
+## Wallpapers dinámicos
+
+El tema Pixel Field utiliza el paisaje del parque Simón Bolívar según la hora local
+de Bogotá (`America/Bogota`). Las imágenes se encuentran en
+`content/static/img/wallpapers-simon-bolivar/`:
+
+```text
+wallpapers-simon-bolivar/
+├── normal/
+│   ├── dawn.webp
+│   ├── day.webp
+│   ├── dusk.webp
+│   └── night.webp
+└── christmas/
+    └── night.webp
+```
+
+Los periodos empiezan a las 05:30, 08:00, 17:00 y 19:00, respectivamente. La noche
+continúa hasta las 05:30 del día siguiente. El script descarga la imagen actual y
+anticipa el siguiente cambio cinco minutos antes.
+
+Para añadir una variante, guarda un archivo WebP de hasta 200 KiB con el nombre del
+periodo dentro de la carpeta del evento, y registra ese periodo en `assets` de
+`themes/shared/static/shared/wallpaper.js`. Para añadir un evento, registra su nombre
+y fechas inclusivas en `events`, usando números MMDD. Coloca los eventos específicos
+antes de las temporadas más amplias. Un intervalo cuyo inicio supera su fin cruza el
+fin de año. Si falta la variante del evento prioritario, se utiliza la imagen normal.
+
+Para probar fechas distintas sin cambiar el reloj del equipo, ejecuta desde la raíz
+del repositorio (requiere Node.js 20 o posterior):
+
+```sh
+node --test tests/wallpaper.test.cjs
+node -e 'const w = require("./pelican_app/themes/shared/static/shared/wallpaper.js");
+console.log(w.select(new Date("2026-12-24T22:00:00-05:00")))'
+```
+
+La selección recibe una fecha absoluta, por lo que también puedes especificar una
+fecha UTC con el sufijo `Z`. Para revisar el resultado visual, ejecuta `./run.sh serve`
+y abre el sitio con Pixel Field seleccionado. La capa fija usa una superposición CSS
+oscura y respeta la preferencia de movimiento reducido.
+
+### Parallax experimental
+
+La opción `fuzzy_parallax` de `FEATURE_FLAGS` en `pelicanconf.py` está desactivada
+por defecto. Para habilitarla, cambia su valor a `True` y reinicia `./run.sh serve`
+o vuelve a ejecutar `./run.sh build`. Para desactivarla, cambia el valor a `False`
+y vuelve a generar el sitio.
+
+El efecto se aplica a Pixel Field, utiliza inferencia difusa de Sugeno según la
+distancia del cursor al centro y limita el desplazamiento total a 12 píxeles.
+Respeta la preferencia de movimiento reducido y evita registrar eventos del cursor
+cuando está desactivado.
+
+Para comprobar sus funciones de inferencia, ejecuta:
+
+```sh
+node --test tests/fuzzy-parallax.test.cjs
+```
+
 ## Publicación
 
 El flujo de GitHub Actions ejecuta las pruebas y la compilación de producción. Los

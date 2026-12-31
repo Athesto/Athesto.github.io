@@ -5,8 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{% block description %}{{ SITEDESCRIPTION|e }}{% endblock %}">
   <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  {% set page_url = SOCIAL_SITEURL ~ "/" ~ (output_file|default("")|replace("index.html", "")) %}
+  <meta name="author" content="Gustavo Mejía">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta property="og:site_name" content="{{ SITENAME }}">
+  <meta property="og:locale" content="{{ SOCIAL_LOCALE }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+  <meta property="og:description" content="{{ self.description() }}">
+  {% block og_image %}
+  <meta property="og:image" content="{{ SOCIAL_SITEURL }}{{ SOCIAL_IMAGE }}">
+  <meta property="og:image:width" content="{{ SOCIAL_IMAGE_WIDTH }}">
+  <meta property="og:image:height" content="{{ SOCIAL_IMAGE_HEIGHT }}">
+  <meta property="og:image:alt" content="{{ SOCIAL_IMAGE_ALT|e }}">
+  <meta name="twitter:image" content="{{ SOCIAL_SITEURL }}{{ SOCIAL_IMAGE }}">
+  <meta name="twitter:image:alt" content="{{ SOCIAL_IMAGE_ALT|e }}">
+  {% endblock %}
+  {% block og_extra %}{% endblock %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@{{ TWITTER_USERNAME }}">
+  <meta name="twitter:creator" content="@{{ TWITTER_USERNAME }}">
   <link rel="icon" href="{{ SITEURL }}/favicon.ico">
   <script src="{{ SITEURL }}/theme/shared/theme.js"></script>
+  <script src="{{ SITEURL }}/theme/shared/wallpaper.js"
+          data-wallpapers="{{ SITEURL }}/static/img/wallpapers-simon-bolivar"></script>
+  {% if FEATURE_FLAGS.fuzzy_parallax %}
+  <script defer src="{{ SITEURL }}/theme/shared/fuzzy-parallax.js"></script>
+  {% endif %}
   <link rel="stylesheet" href="{{ SITEURL }}/theme/shared/base.css">
   <link rel="stylesheet" href="{{ SITEURL }}/theme/paper-ink/theme.css">
   <link rel="stylesheet" href="{{ SITEURL }}/theme/paper-ink/layout.css">
@@ -15,6 +41,10 @@
   <link rel="stylesheet" href="{{ SITEURL }}/theme/pixel-field/animations.css">
 </head>
 <body>
+  <div class="wallpaper" aria-hidden="true">
+    <div class="wallpaper-layer"></div>
+    <div class="wallpaper-layer"></div>
+  </div>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="header-inner">

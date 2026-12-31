@@ -1,5 +1,5 @@
-/* Palette and interface materials for the 16-bit variant. */
 [data-theme="pixel-field"] {
+  /* Palette and interface materials for the 16-bit variant. */
   color-scheme: dark;
   --background: #062a2d;
   --card: #082326;
@@ -13,12 +13,41 @@
   --pixel-gold: #f3cc72;
   --pixel-shadow: #021316;
 }
+/* Fixed wallpaper layers sit behind the interface. */
 [data-theme="pixel-field"] body {
   background-color: var(--background);
-  background-image: linear-gradient(var(--background), transparent 22%), url("assets/landscape.webp");
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: 100% max(73.34vw, 60rem), max(110%, 90rem) auto;
+  isolation: isolate;
+}
+[data-theme="pixel-field"] .wallpaper {
+  display: block;
+  position: fixed;
+  inset: -10px;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(7px) brightness(0.85);
+}
+[data-theme="pixel-field"] .wallpaper-layer,
+[data-theme="pixel-field"] .wallpaper::after {
+  position: absolute;
+  inset: 0;
+}
+[data-theme="pixel-field"] .wallpaper-layer {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+[data-theme="pixel-field"] .wallpaper-layer.visible { opacity: 1; }
+[data-theme="pixel-field"] .wallpaper.fuzzy-parallax .wallpaper-layer {
+  inset: -12px;
+  transform: translate(var(--parallax-x, 0px), var(--parallax-y, 0px));
+}
+[data-theme="pixel-field"] .wallpaper::after {
+  content: "";
+  background: linear-gradient(#041e20cc, #041e2099);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="pixel-field"] .wallpaper-layer { transition: none; }
 }
 [data-theme="pixel-field"] .site-header {
   background: #041e20;

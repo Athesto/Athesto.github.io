@@ -1,5 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+.wallpaper { display: none; }
 body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.7 system-ui, sans-serif; }
 ::selection { background: var(--brand); color: #001b21; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
