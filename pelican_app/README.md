@@ -64,8 +64,9 @@ el paisaje, los efectos de cristal y el contenido editable de la terminal. El bl
 de la ventana están en el rectángulo `window-shape`, dentro de `<defs>`. No usa `var()`
 para que también se vea bien fuera del navegador (rsvg, Inkscape, visores).
 
-El paisaje en `wallpaper-2.webp` fue generado con IA y está incrustado como WebP en el SVG
-para que pueda renderizarse de forma autónoma. Si cambias el paisaje, sustituye también
+El paisaje en `wallpaper-2.webp` fue generado con IA y está incrustado como WebP
+en el SVG para que pueda renderizarse de forma autónoma. Si cambias el paisaje,
+sustituye también
 el valor de `href` de la imagen `wallpaper` por los datos Base64 del nuevo WebP.
 
 Para regenerar `social-card.png` desde el SVG, ejecuta desde la raíz del repositorio
@@ -81,7 +82,52 @@ Para regenerar `social-card.png` desde el SVG, ejecuta desde la raíz del reposi
 
 En Linux, usa el ejecutable `google-chrome` o `chromium`. Para mantener la misma
 tipografía, comprueba que Menlo o una fuente monoespaciada equivalente esté instalada.
-Pelican publica el PNG como imagen predeterminada de Open Graph y Twitter Cards.
+La tarjeta histórica se conserva como recurso gráfico. Las vistas previas activas
+se generan a partir de `preview.svg`, que centra la terminal dentro del cuadrado
+de 630 × 630 píxeles (de x=285 a x=915) para proteger el contenido al recortar.
+
+- `preview-wide.png` (1200 × 630): imagen principal de Open Graph y Twitter Cards.
+- `preview-square.png` (1200 × 1200): imagen alternativa de Open Graph.
+  Se renderiza directamente desde la zona segura del SVG, por lo que su tipografía
+  conserva la resolución y ninguna proporción se deforma.
+
+La selección de imagen depende de cada plataforma. WhatsApp puede elegir la
+panorámica y recortarla, incluso cuando se declara la variante cuadrada.
+Las entradas con una imagen propia conservan su imagen y texto alternativo.
+
+Para regenerar ambas variantes, ejecuta desde la raíz (Chrome e ImageMagick):
+
+```sh
+preview_tmp="$(mktemp -d)"
+preview_src="$PWD/content/static/img/preview.svg"
+preview_chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+sed -e 's/height="630" viewBox=/height="1200" viewBox=/' \
+    -e 's/viewBox="0 0 1200 630"/viewBox="285 0 630 630"/' \
+  "$preview_src" > "$preview_tmp/square.svg"
+
+"$preview_chrome" --headless --disable-gpu --hide-scrollbars \
+  --force-device-scale-factor=1 --user-data-dir="$preview_tmp/chrome" \
+  --window-size=1200,630 --screenshot="$preview_tmp/wide.png" \
+  "file://$preview_src"
+"$preview_chrome" --headless --disable-gpu --hide-scrollbars \
+  --force-device-scale-factor=1 --user-data-dir="$preview_tmp/chrome" \
+  --window-size=1200,1200 --screenshot="$preview_tmp/square.png" \
+  "file://$preview_tmp/square.svg"
+
+for variant in wide square; do
+  magick "$preview_tmp/$variant.png" -strip +dither -colors 256 \
+    -define png:compression-level=9 "PNG8:content/static/img/preview-$variant.png"
+done
+```
+
+Después del despliegue, comprueba que se pueden abrir las dos imágenes en sus URL
+públicas. Puedes actualizar la vista previa de Facebook con el
+[Sharing Debugger](https://developers.facebook.com/tools/debug/) y la de LinkedIn
+con [Post Inspector](https://www.linkedin.com/post-inspector/).
+Para WhatsApp, pega el enlace en un chat propio y espera la miniatura antes de
+enviarlo. Si aparece una imagen antigua, prueba una URL con un parámetro nuevo
+(por ejemplo, `?preview=2`); la aplicación puede conservar su caché y no garantiza
+actualizar vistas previas anteriores.
 
 ## Wallpapers dinámicos
 

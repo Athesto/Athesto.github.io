@@ -9,13 +9,16 @@ SITEDESCRIPTION = (
 SITEURL = 'https://athesto.github.io'
 # URL absoluta para Open Graph: RELATIVE_URLS reescribe SITEURL en cada plantilla.
 SOCIAL_SITEURL = SITEURL
-SOCIAL_IMAGE = '/static/img/social-card.png'
+SOCIAL_IMAGE = '/static/img/preview-wide.png'
+SOCIAL_IMAGE_SQUARE = '/static/img/preview-square.png'
+SOCIAL_IMAGE_TYPE = 'image/png'
 SOCIAL_IMAGE_ALT = (
     'Terminal translúcida sobre un paisaje de montañas al atardecer, con los comandos '
     'whoami y hostname: Entrypoint, athesto.github.io'
 )
 SOCIAL_IMAGE_WIDTH = 1200
 SOCIAL_IMAGE_HEIGHT = 630
+SOCIAL_IMAGE_SQUARE_SIZE = 1200
 SOCIAL_LOCALE = 'es_CO'
 TWITTER_USERNAME = 'im_tavo'
 

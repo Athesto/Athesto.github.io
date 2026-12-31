@@ -62,8 +62,46 @@ class BuildTests(unittest.TestCase):
                 '<meta name="twitter:card" content="summary_large_image">',
             ):
                 self.assertIn(meta, article)
-            self.assertIn(f'<meta property="og:image" content="{site}/static/img/social-card.png">',
-                          index)
+            wide = f'<meta property="og:image" content="{site}/static/img/preview-wide.png">'
+            square = f'<meta property="og:image" content="{site}/static/img/preview-square.png">'
+            default_images = (
+                index,
+                (output / "acerca-de/index.html").read_text(encoding="utf-8"),
+                (output / "post/hello-world/index.html").read_text(encoding="utf-8"),
+            )
+            for page in default_images:
+                self.assertLess(page.index(wide), page.index(square))
+                for meta in (
+                    '<meta property="og:image:width" content="1200">',
+                    '<meta property="og:image:height" content="630">',
+                    '<meta property="og:image:height" content="1200">',
+                    '<meta property="og:image:type" content="image/png">',
+                    '<meta property="og:image:alt" content="Terminal translúcida',
+                    f'<meta name="twitter:image" content="{site}/static/img/preview-wide.png">',
+                    '<meta name="twitter:image:alt" content="Terminal translúcida',
+                    '<meta name="twitter:title" content=',
+                    '<meta name="twitter:description" content=',
+                ):
+                    self.assertIn(meta, page)
+                self.assertEqual(page.count('<meta property="og:image:type"'), 2)
+            for filename, height in (("preview-wide.png", 630), ("preview-square.png", 1200)):
+                asset = output / "static/img" / filename
+                png = asset.read_bytes()
+                self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(int.from_bytes(png[16:20], "big"), 1200)
+                self.assertEqual(int.from_bytes(png[20:24], "big"), height)
+                self.assertLessEqual(len(png), 300 * 1024)
+            self.assertNotIn(wide, article)
+            self.assertNotIn(square, article)
+            self.assertNotIn('property="og:image:height"', article)
+            overridden = (output / "post/el-which-que-necesita-powershell/index.html").read_text(
+                encoding="utf-8"
+            )
+            override_url = "https://github.com/user-attachments/assets/f9642eeb-4adb-4502-bd5d-b0ac8722244c"
+            self.assertIn(f'<meta property="og:image" content="{override_url}">', overridden)
+            self.assertIn(f'<meta name="twitter:image" content="{override_url}">', overridden)
+            self.assertNotIn(wide, overridden)
+            self.assertNotIn(square, overridden)
             for filename in ("wallpaper-2.webp", "social-card.svg", "social-card.png"):
                 self.assertTrue((output / "static/img" / filename).is_file(), filename)
             for filename in (
@@ -75,10 +113,6 @@ class BuildTests(unittest.TestCase):
                 self.assertLessEqual(asset.stat().st_size, 200 * 1024)
             self.assertIn('<meta property="og:image:width" content="1200">', index)
             self.assertIn('<meta property="og:image:height" content="630">', index)
-            self.assertIn(
-                f'<meta name="twitter:image" content="{site}/static/img/social-card.png">',
-                index,
-            )
             self.assertIn(
                 f'<meta name="twitter:image" content="{site}/static/comics/rust-princess.png">',
                 article,
