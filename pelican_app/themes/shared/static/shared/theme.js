@@ -3,6 +3,28 @@
   const legacyThemeKey = "paper-ink-tema";
   const root = document.documentElement;
 
+  // History traversal restores the already-read page without replaying its entrance.
+  function markHistoryRestore() {
+    root.classList.add("history-restored");
+  }
+
+  if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+    markHistoryRestore();
+  }
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) markHistoryRestore();
+  });
+
+  window.addEventListener("pagereveal", (event) => {
+    if (window.navigation?.activation?.navigationType === "traverse") {
+      markHistoryRestore();
+    }
+    if (root.classList.contains("history-restored")) {
+      event.viewTransition?.skipTransition();
+    }
+  });
+
   const themes = {
     system: { label: "Sistema", family: "paper-ink" },
     "paper-ink": { label: "Paper Ink", family: "paper-ink" },

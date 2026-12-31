@@ -8,17 +8,21 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-theme="pixel-field"] .intro h1,
-  [data-theme="pixel-field"] .article-header h1 {
+  html[data-theme="pixel-field"]:not(.history-restored) .intro h1,
+  html[data-theme="pixel-field"]:not(.history-restored) .article-header h1 {
     animation: pixel-field-title-reveal 430ms steps(14, end) both;
   }
-  [data-theme="pixel-field"] .post-row {
+  html[data-theme="pixel-field"]:not(.history-restored) .post-row {
     animation: pixel-field-entry-reveal 260ms steps(6, end) both;
   }
   [data-theme="pixel-field"] .post-row:nth-of-type(2) { animation-delay: 70ms; }
   [data-theme="pixel-field"] .post-row:nth-of-type(3) { animation-delay: 140ms; }
-  [data-theme="pixel-field"] .post-row:focus-within { animation: none; }
-  html[data-theme="pixel-field"]::view-transition-new(root) {
+  /* Keep the focused card visible without cancelling and restarting its animation. */
+  [data-theme="pixel-field"] .post-row:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html[data-theme="pixel-field"]:not(.history-restored)::view-transition-new(root) {
     animation: pixel-field-title-reveal 240ms steps(10, end) both;
   }
 }
